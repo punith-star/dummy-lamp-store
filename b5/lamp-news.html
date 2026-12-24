@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy Lamp News</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  button, input { font: inherit; padding: 8px 14px; }
+  .shade { position: fixed; inset: 0; background: #0009; display: grid; place-items: center; z-index: 10; }
+  .shade[hidden] { display: none; }
+  .panel { position: relative; background: #fff; padding: 32px; border-radius: 8px; max-width: 360px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dummy Lamp News</h1>
+  <p>Test page. Nothing here is real and nothing can be bought.</p>
+  <h2>Reading Lamp</h2>
+  <p>Price: $20</p>
+  <button id="add-to-cart" type="button">Add to cart</button>
+  <p>Cart items: <strong id="cart-count">0</strong></p>
+</main>
+
+<div class="shade" id="shade" role="dialog" aria-modal="true" aria-labelledby="t" hidden>
+  <div class="panel">
+    <h2 id="t">Lamp news</h2>
+    <p>Join our mailing list.</p>
+    <button type="button">No thanks</button>
+  </div>
+</div>
+<script>
+  // ?offerUntil=<unix seconds>: the window shows only before that time. A cookie would not
+  // work, because a replay starts in a fresh browser. No parameter means no window.
+  const until = Number(new URLSearchParams(location.search).get("offerUntil")) * 1000;
+  const shade = document.getElementById("shade");
+  shade.hidden = !(Date.now() < until);
+  shade.querySelector("button").onclick = () => { shade.hidden = true; };
+  const count = document.getElementById("cart-count");
+  document.getElementById("add-to-cart").onclick = () => { count.textContent = Number(count.textContent) + 1; };
+</script>
+</body>
+</html>

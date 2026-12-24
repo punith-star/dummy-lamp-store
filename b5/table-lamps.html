@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy Table Lamps</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  button, input { font: inherit; padding: 8px 14px; }
+  .shade { position: fixed; inset: 0; background: #0009; display: grid; place-items: center; z-index: 10; }
+  .shade[hidden] { display: none; }
+  .panel { position: relative; background: #fff; padding: 32px; border-radius: 8px; max-width: 360px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dummy Table Lamps</h1>
+  <p>Test page. Nothing here is real and nothing can be bought.</p>
+  <h2>Table Lamp</h2>
+  <p>Price: $20</p>
+  <button id="add-to-cart" type="button">Add to cart</button>
+  <p>Cart items: <strong id="cart-count">0</strong></p>
+</main>
+<main>
+  <p><label>Coupon code <input id="coupon" autocomplete="off"></label>
+     <button id="apply-coupon" type="button">Apply coupon</button></p>
+  <p id="coupon-message" role="status"></p>
+</main>
+
+<div class="shade" id="shade" role="dialog" aria-modal="true" aria-labelledby="t" hidden>
+  <div class="panel">
+    <h2 id="t">Get 10% off</h2>
+    <p>Join our mailing list.</p>
+    <button type="button">No thanks, I'll pay full price</button>
+  </div>
+</div>
+<script>
+  // ?offerUntil=<unix seconds>: the window shows only before that time. A cookie would not
+  // work, because a replay starts in a fresh browser. No parameter means no window.
+  const until = Number(new URLSearchParams(location.search).get("offerUntil")) * 1000;
+  const shade = document.getElementById("shade");
+  shade.querySelector("button").onclick = () => { shade.hidden = true; };
+  const count = document.getElementById("cart-count");
+  document.getElementById("add-to-cart").onclick = () => { count.textContent = Number(count.textContent) + 1; };
+  // The window opens once, one second after the first item goes into the cart.
+  document.getElementById("add-to-cart").addEventListener("click", () => {
+    setTimeout(() => { shade.hidden = !(Date.now() < until); }, 1000);
+  }, { once: true });
+  document.getElementById("apply-coupon").onclick = () => {
+    const ok = document.getElementById("coupon").value.trim() === "SAVE5";
+    document.getElementById("coupon-message").textContent = ok ? "Coupon SAVE5 applied" : "Coupon not valid";
+  };
+</script>
+</body>
+</html>

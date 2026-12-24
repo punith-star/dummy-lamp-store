@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy Floor Lamps</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  button, input { font: inherit; padding: 8px 14px; }
+  .shade { position: fixed; inset: 0; background: #0009; display: grid; place-items: center; z-index: 10; }
+  .shade[hidden] { display: none; }
+  .panel { position: relative; background: #fff; padding: 32px; border-radius: 8px; max-width: 360px; text-align: center; }
+  .css-1k9x { position: absolute; top: 4px; right: 4px; border: 0; background: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dummy Floor Lamps</h1>
+  <p>Test page. Nothing here is real and nothing can be bought.</p>
+  <h2>Floor Lamp</h2>
+  <p>Price: $20</p>
+  <button id="add-to-cart" type="button">Add to cart</button>
+  <p>Cart items: <strong id="cart-count">0</strong></p>
+</main>
+
+<div class="shade" id="shade" role="dialog" aria-modal="true" aria-labelledby="t" hidden>
+  <div class="panel">
+    <button class="css-1k9x" id="k9x" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="#222" stroke-width="3" d="M3 3L17 17M17 3L3 17"/></svg></button>
+    <h2 id="t">Get 10% off</h2>
+    <p>Join our mailing list.</p>
+  </div>
+</div>
+<script>
+  // ?offerUntil=<unix seconds>: the window shows only before that time. A cookie would not
+  // work, because a replay starts in a fresh browser. No parameter means no window.
+  const until = Number(new URLSearchParams(location.search).get("offerUntil")) * 1000;
+  const shade = document.getElementById("shade");
+  shade.hidden = !(Date.now() < until);
+  document.getElementById("k9x").onclick = () => { shade.hidden = true; };
+  const count = document.getElementById("cart-count");
+  document.getElementById("add-to-cart").onclick = () => { count.textContent = Number(count.textContent) + 1; };
+</script>
+</body>
+</html>

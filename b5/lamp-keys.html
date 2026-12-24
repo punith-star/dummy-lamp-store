@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy Lamp Keys</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  button, input { font: inherit; padding: 8px 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dummy Lamp Keys</h1>
+  <p>Test page. Nothing here is real. The End key adds 5 lamps to the list.</p>
+  <p>Lamps shown: <strong id="shown">5</strong></p>
+  <ol id="lamps"></ol>
+</main>
+<script>
+  const lamps = document.getElementById("lamps");
+  const add = () => {
+    for (let i = 0; i < 5; i += 1) lamps.append(Object.assign(document.createElement("li"), { textContent: "Lamp" }));
+    document.getElementById("shown").textContent = lamps.children.length;
+  };
+  add();
+  addEventListener("keydown", (e) => { if (e.key === "End") add(); });
+</script>
+</body>
+</html>

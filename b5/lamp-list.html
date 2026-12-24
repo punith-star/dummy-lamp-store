@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy Lamp List</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  button, input { font: inherit; padding: 8px 14px; }
+  li { margin: 0 0 90px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dummy Lamp List</h1>
+  <p>Test page. Nothing here is real. The mouse wheel is off on this page.</p>
+  <button id="add-to-cart" type="button">Add to cart</button>
+  <p>Cart items: <strong id="cart-count">0</strong></p>
+  <ol id="lamps"></ol>
+  <footer>
+    <button id="show-code" type="button">Show store code</button>
+    <p id="store-code" role="status"></p>
+  </footer>
+</main>
+<script>
+  // Some real pages take over the mouse wheel. Here it does nothing, so a key must move the page.
+  addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+  document.getElementById("lamps").innerHTML =
+    Array.from({ length: 40 }, (_, i) => `<li>Lamp model ${i + 1}</li>`).join("");
+  const count = document.getElementById("cart-count");
+  document.getElementById("add-to-cart").onclick = () => { count.textContent = Number(count.textContent) + 1; };
+  document.getElementById("show-code").onclick = () => {
+    document.getElementById("store-code").textContent = "Store code is LAMP7";
+  };
+</script>
+</body>
+</html>
