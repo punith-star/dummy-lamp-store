@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy Lamp Store</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  button, input { font: inherit; padding: 8px 14px; }
+  .about p { margin: 0 0 140px; }
+  .promo-overlay { position: fixed; inset: 0; background: #0009; display: grid; place-items: center; z-index: 10; }
+  .promo-overlay[hidden] { display: none; }
+  .promo-modal { background: #fff; padding: 32px; border-radius: 8px; max-width: 360px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dummy Lamp Store</h1>
+  <p>Test page. Nothing here is real and nothing can be bought.</p>
+  <h2>Desk Lamp</h2>
+  <p>Price: $20</p>
+  <button id="add-to-cart" type="button">Add to cart</button>
+  <p>Cart items: <strong id="cart-count">0</strong></p>
+  <p><label>Coupon code <input id="coupon" autocomplete="off"></label>
+     <button id="apply-coupon" type="button">Apply coupon</button></p>
+  <p id="coupon-message" role="status"></p>
+  <section class="about">
+    <h2>About our lamps</h2>
+    <p>Bright.</p><p>Small.</p><p>Quiet.</p><p>Steady.</p><p>Simple.</p><p>Warm.</p><p>Light.</p><p>Plain.</p>
+  </section>
+  <footer><p id="store-hours">Store hours: 9 AM to 5 PM</p></footer>
+</main>
+
+<div class="promo-overlay" id="promo-popup" role="dialog" aria-modal="true" aria-labelledby="promo-title" hidden>
+  <div class="promo-modal">
+    <h2 id="promo-title">Get 10% off</h2>
+    <p>Join our mailing list.</p>
+    <button class="promo-dismiss" id="promo-dismiss" type="button">No thanks</button>
+  </div>
+</div>
+
+<script>
+  // ?offerUntil=<unix seconds>: the popup shows only before that time. A cookie would not
+  // work, because a replay starts in a fresh browser. No parameter means no popup.
+  const until = Number(new URLSearchParams(location.search).get("offerUntil")) * 1000;
+  const popup = document.getElementById("promo-popup");
+  popup.hidden = !(Date.now() < until);
+  document.getElementById("promo-dismiss").onclick = () => { popup.hidden = true; };
+
+  const count = document.getElementById("cart-count");
+  document.getElementById("add-to-cart").onclick = () => { count.textContent = Number(count.textContent) + 1; };
+  document.getElementById("apply-coupon").onclick = () => {
+    const ok = document.getElementById("coupon").value.trim() === "SAVE5";
+    document.getElementById("coupon-message").textContent = ok ? "Coupon SAVE5 applied" : "Coupon not valid";
+  };
+</script>
+</body>
+</html>
