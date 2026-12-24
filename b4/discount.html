@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy Lamp Discount</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  button, input { font: inherit; padding: 8px 14px; }
+
+</style>
+</head>
+<body>
+<main>
+  <h1>Dummy Lamp Discount</h1>
+  <p>Test page. Nothing here is real and nothing can be bought.</p>
+  <button id="add-to-cart" type="button">Add to cart</button>
+  <button id="add-spare" type="button">Add a spare lamp</button>
+  <p id="cart-message" role="status">The cart is empty</p>
+  <button id="show-discount" type="button">Show discount</button>
+  <button id="apply-discount" type="button" hidden>Apply discount</button>
+  <p id="discount-message" role="status"></p>
+  <p><label><input id="updates" type="checkbox" checked> Send me updates</label></p>
+</main>
+<script>
+  // The discount opens only some seconds after the page did (?wait=<seconds>, 15 if not given).
+  // A slow visitor sees it on the first click. A very fast one must wait and click again.
+  const wait = Number(new URLSearchParams(location.search).get("wait") ?? 15) * 1000;
+  const start = Date.now();
+  let lamps = 0;
+  const add = () => {
+    lamps += 1;
+    document.getElementById("cart-message").textContent = `${lamps} ${lamps === 1 ? "lamp" : "lamps"} in the cart`;
+  };
+  document.getElementById("add-to-cart").onclick = add;
+  document.getElementById("add-spare").onclick = add;
+  const message = document.getElementById("discount-message");
+  document.getElementById("show-discount").onclick = () => {
+    const ready = Date.now() - start >= wait;
+    document.getElementById("apply-discount").hidden = !ready;
+    message.textContent = ready ? "Discount ready" : "Not ready yet. Wait a few seconds and click Show discount again.";
+  };
+  document.getElementById("apply-discount").onclick = () => { message.textContent = `Discount applied to ${lamps} lamps`; };
+</script>
+</body>
+</html>

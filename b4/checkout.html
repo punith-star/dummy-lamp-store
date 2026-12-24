@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy Lamp Checkout</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  button, input { font: inherit; padding: 8px 14px; }
+
+</style>
+</head>
+<body>
+<main>
+  <h1>Dummy Lamp Checkout</h1>
+  <p>Test page. Nothing here is real and nothing can be bought.</p>
+  <p>Page opened: <strong id="opened"></strong></p>
+  <button id="add-to-cart" type="button">Add to cart</button>
+  <p id="cart-message" role="status">The cart is empty</p>
+  <p><label><input id="gift-wrap" type="checkbox"> Gift wrap</label></p>
+  <button id="check-out" type="button">Check out</button>
+  <p id="receipt" role="status"></p>
+</main>
+<script>
+  // The cart lives in memory, so opening the page again empties it. The visit count does not reset.
+  const visits = Number(sessionStorage.getItem("lampVisits")) + 1;
+  sessionStorage.setItem("lampVisits", visits);
+  const opened = visits === 1 ? "1 time" : `${visits} times`;
+  document.getElementById("opened").textContent = opened;
+  let lamps = 0;
+  const cartText = () => `${lamps} ${lamps === 1 ? "lamp" : "lamps"} in the cart`;
+  document.getElementById("add-to-cart").onclick = () => {
+    lamps += 1;
+    document.getElementById("cart-message").textContent = cartText();
+  };
+  document.getElementById("check-out").onclick = () => {
+    const wrap = document.getElementById("gift-wrap").checked ? "on" : "off";
+    document.getElementById("receipt").textContent =
+      lamps ? `Checked out with ${cartText()}, gift wrap ${wrap}, page opened ${opened}` : "Nothing to check out";
+  };
+</script>
+</body>
+</html>
