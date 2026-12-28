@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a repair slot - Lamp Store</title><link rel="stylesheet" href="style.css"></head>
+<body><header><b>Lamp Store</b></header><main><h1>Book a repair slot</h1>
+<label>Start time <input id="s" type="time" value="09:00"></label><button id="k">Book</button><p id="r" role="status"></p>
+</main><script>k.onclick=()=>{const d=new Date();d.setHours(d.getHours()-1);const w=d.getHours()*60+d.getMinutes();const[h,m]=s.value.split(':').map(Number);const x=Math.abs(h*60+m-w);r.textContent=Math.min(x,1440-x)<=5?'Booked: slot started 1 hour ago':'Booked: '+s.value}</script></body></html>
